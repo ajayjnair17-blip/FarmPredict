@@ -1,0 +1,438 @@
+%================================================
+% PRELIMINARY PAGES
+%================================================
+
+\clearpage
+
+% Remove header and footer from preliminary pages
+\pagestyle{empty}
+
+% Use lowercase Roman page numbers
+\pagenumbering{roman}
+\setcounter{page}{2}
+
+%================================================
+% TABLE OF CONTENTS
+%================================================
+
+\renewcommand{\contentsname}{TABLE OF CONTENTS}
+
+\begin{center}
+    \tableofcontents
+\end{center}
+
+%================================================
+% ABSTRACT
+%================================================
+
+\clearpage
+
+
+\pagenumbering{roman} % Preliminary pages in lowercase roman numerals
+\setcounter{page}{1}
+\addcontentsline{toc}{section}{ABSTRACT}
+
+\section*{\centering ABSTRACT}
+
+\justifying
+
+India, officially the Republic of India, is a country in South Asia.
+It is the world's seventh-largest country by area and the largest by
+population. Bounded by the Indian Ocean on the south, the Arabian Sea
+on the southwest, and the Bay of Bengal on the southeast, it shares
+land borders with Pakistan to the west; China, Nepal, and Bhutan to
+the north; and Bangladesh and Myanmar to the east. In the Indian
+Ocean, India is located near Sri Lanka.
+
+\vspace{0.4cm}
+
+\noindent
+\textbf{Keywords:} Artificial Intelligence, Indian Law, Legal
+Assistant, Natural Language Processing, Legal Information Retrieval.
+
+%================================================
+% LIST OF TABLES
+%================================================
+
+\clearpage
+
+\phantomsection
+\addcontentsline{toc}{section}{LIST OF TABLES}
+
+\renewcommand{\listtablename}{LIST OF TABLES}
+\listoftables
+
+%================================================
+% LIST OF FIGURES
+%================================================
+
+\clearpage
+
+\phantomsection
+\addcontentsline{toc}{section}{LIST OF FIGURES}
+
+\renewcommand{\listfigurename}{LIST OF FIGURES}
+\listoffigures
+
+%================================================
+% MAIN CONTENT
+%================================================
+
+\clearpage
+
+% Start Arabic numbering from page 1
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+% Start header and footer from Introduction
+\pagestyle{projectstyle}
+\thispagestyle{projectstyle}
+
+%================================================
+% GENERAL SEMINAR REPORT CONTENTS
+%================================================
+
+% 1 INTRODUCTION
+% 1 INTRODUCTION
+\section{\centering INTRODUCTION}
+
+\subsection{Background}
+
+Tabular data \citep{kuniyoshi2020comparison} is one of the most common forms of data used in healthcare, banking, education, manufacturing, business analytics \citep{he2008adasyn}, and scientific research. It is generally represented in the form of rows and columns, where each row corresponds to a data instance and each column represents a feature. Traditional machine learning algorithms such as Decision Trees, Random Forests, Gradient Boosting Machines, and Support Vector Machines have been widely used for analysing such data.
+
+Transformer models were originally developed for natural language processing. Their ability to capture complex relationships using the attention mechanism has encouraged researchers to adapt them for tabular data. These adapted models are commonly referred to as \textit{Tabular Transformers}. They use attention-based architectures to identify interactions among numerical and categorical features.
+
+\subsection{Motivation}
+
+Traditional machine learning models perform effectively on many tabular datasets. However, they may require extensive feature engineering and may not capture complex interactions among features efficiently. Conventional deep learning models such as Multilayer Perceptrons also treat features uniformly and may fail to identify the relative importance of different attributes.
+
+Tabular Transformers address these limitations by applying attention mechanisms to tabular features. The attention mechanism enables the model to assign different levels of importance to different features and learn complex dependencies among them. This makes Tabular Transformers suitable for classification, regression, risk prediction, anomaly detection, and other data-driven applications.
+
+\subsection{Problem Statement}
+
+The effective application of deep learning to tabular data remains challenging because tabular datasets contain heterogeneous features, including numerical and categorical variables. They may also contain missing values, class imbalance, noisy observations, and complex feature interactions.
+
+The problem addressed in this seminar is the study of Transformer-based architectures that can effectively process tabular data and learn meaningful relationships among features. The seminar also examines their architecture, working principle, applications, advantages, limitations, and future research possibilities.
+
+\subsection{Objectives}
+
+The main objectives of this seminar are:
+
+\begin{itemize}
+    \item To introduce the concept of Tabular Transformers.
+    \item To understand the limitations of traditional approaches for tabular data.
+    \item To study the role of self-attention in modelling feature interactions.
+    \item To examine the architecture and working of Tabular Transformer models.
+    \item To identify major applications of Tabular Transformers.
+    \item To discuss their advantages, limitations, and technical challenges.
+    \item To explore recent developments and future research directions.
+\end{itemize}
+
+\subsection{Scope of the Seminar}
+
+This seminar focuses on the use of Transformer architectures for structured tabular data. It covers the representation of numerical and categorical features, feature embeddings, self-attention, Transformer encoders, prediction layers, and model training. It also introduces representative models such as TabTransformer, FT-Transformer, SAINT, and TabNet.
+
+The seminar provides a general technical overview and does not concentrate on the implementation of a particular application or dataset.
+
+\subsection{Organization of the Report}
+
+This report is organized into eight sections. Section 1 introduces the topic, motivation, objectives, and scope. Section 2 presents a review of existing literature. Section 3 explains the fundamental concepts related to tabular data and Transformers. Section 4 describes the architecture and working principle of Tabular Transformers. Section 5 discusses their applications. Section 6 presents their advantages, limitations, and challenges. Section 7 discusses recent developments and future research directions. Finally, Section 8 concludes the report.
+
+\newpage
+% 2 LITERATURE REVIEW
+\section{\centering LITERATURE REVIEW}
+
+\subsection{Overview of Existing Literature}
+
+Research on tabular data has traditionally focused on statistical techniques and tree-based machine learning algorithms. Models such as Random Forest, XGBoost, LightGBM, and CatBoost have demonstrated strong performance on structured datasets.
+
+Following the success of Transformers in natural language processing, researchers introduced attention-based methods for tabular data. These methods represent individual features as embeddings and use attention mechanisms to model relationships among them. Recent studies show that Transformer-based models can achieve competitive performance, particularly when complex feature interactions or large datasets are involved.
+
+\subsection{Review of Related Studies}
+
+TabTransformer applies contextual embeddings and self-attention to categorical features. It creates context-aware representations in which the embedding of a feature depends on the values of other features.
+
+FT-Transformer, or Feature Tokenizer Transformer, converts numerical and categorical features into tokens. These tokens are processed by a Transformer encoder to learn interactions among all input features.
+paper 1 details bbbb \citep{abdelhafiz2022smote} ia. It is the world's seventh-largest country by area and the largest by population.[21] Bounded by the Indian Ocean on the south, the Arabian Sea on the southwest, and the Bay of Bengal on the southeast, it shares land borders with Pakistan to the west;[k] China, Nepal, and Bhutan to the north; and Bangladesh and Myanmar to the east. In the Indian Ocean, India is near Sri Lanka and the \par
+SAINT, which stands for Self-Attention and Intersample Attention Transformer, applies attention both across features and across data samples. It also uses contrastive pre-training and data augmentation to improve performance.
+\begin{table}[H]
+    \centering
+    \caption{Caption of the table}
+    \label{tab:table_label}
+    
+    \begin{tabular}{clcc}
+        \toprule
+        \textbf{Sl. No.} &
+        \textbf{Parameter} &
+        \textbf{Value 1} &
+        \textbf{Value 2} \\
+        \midrule
+        
+        1 & Accuracy  & 90\% & 89\% \\
+        2 & Precision & 91\% & 92\% \\
+        3 & Recall    & 89\% & 88\% \\
+        4 & F1-score  & 90\% & 89\% \\
+        
+        \bottomrule
+    \end{tabular}
+\end{table}
+TabNet uses sequential attention to select important features during different stages of processing. Although its architecture differs from a conventional Transformer, it demonstrates how attention can be applied effectively to tabular data.
+
+\subsection{Comparison of Existing Approaches}
+
+Traditional machine learning algorithms are computationally efficient and often perform well on small and medium-sized tabular datasets. However, their ability to learn representations jointly with other data types may be limited.
+
+Multilayer Perceptrons can learn non-linear relationships but do not explicitly model interactions among features. Tabular Transformers use self-attention to learn these interactions dynamically. Models such as FT-Transformer process both numerical and categorical attributes, while TabTransformer mainly applies contextual attention to categorical features.
+
+The effectiveness of each approach depends on factors such as dataset size, feature type, class distribution, computational resources, and model configuration.
+
+\subsection{Research Gaps Identified}
+
+Although Tabular Transformers have shown promising results, several research gaps remain. Their superiority over tree-based models is not consistent across all datasets. Many models also require large amounts of training data and careful hyperparameter tuning.
+
+The computational complexity of self-attention, limited model interpretability, handling of missing data, and sensitivity to data preprocessing are additional concerns. Further research is required to develop efficient, interpretable, and robust Transformer models for small and imbalanced tabular datasets.
+
+\subsection{Summary of Literature Review}
+
+The literature indicates that attention-based models offer a powerful method for learning complex relationships in tabular data. TabTransformer, FT-Transformer, SAINT, and TabNet represent important developments in this field. However, tree-based methods continue to provide strong competition, particularly for smaller datasets. Therefore, the selection of a model must be based on the characteristics of the data and the requirements of the application.
+
+\newpage
+% 3 FUNDAMENTAL CONCEPTS
+\section{\centering FUNDAMENTAL CONCEPTS OF TITLE}
+
+\subsection{Introduction to the Technology}
+
+A Tabular Transformer is a deep learning model that adapts the Transformer architecture to structured data. Instead of processing words in a sentence, it processes the numerical and categorical features of a table. Each feature is represented as a token or embedding before being passed to the Transformer layers.
+
+The model applies attention to these representations to learn how different features influence one another. The resulting contextual representations are used for classification, regression, or other prediction tasks.
+
+\subsection{Basic Concepts}
+
+The major concepts involved in Tabular Transformers include feature tokenization, embeddings, self-attention, multi-head attention, positional or column information, feed-forward networks, normalization, and prediction layers.
+\begin{figure}[H]
+\centering
+\includegraphics[width=.4\columnwidth]{clg logo.jpg}
+\caption{Figure title}
+\label{fig:workflow_overall}
+\end{figure}
+Categorical values are generally mapped to trainable embedding vectors. Numerical values can be normalized and projected into a higher-dimensional representation. The resulting feature tokens are processed by Transformer encoder blocks.
+
+\subsection{Key Terminologies}
+
+Important terms associated with Tabular Transformers include:
+
+\begin{itemize}
+    \item \textbf{Tabular Data:} Structured data represented using rows and columns.
+    \item \textbf{Feature:} An individual input attribute or column in a dataset.
+    \item \textbf{Tokenization:} Conversion of each feature into a representation suitable for the Transformer.
+    \item \textbf{Embedding:} A dense vector representation of a feature or feature value.
+    \item \textbf{Self-Attention:} A mechanism that calculates the relationship between different input tokens.
+    \item \textbf{Multi-Head Attention:} The use of multiple attention operations to learn different relationships simultaneously.
+    \item \textbf{Transformer Encoder:} A collection of attention, normalization, and feed-forward layers.
+    \item \textbf{Classification Token:} A special token used to obtain a combined representation for prediction.
+\end{itemize}
+
+\subsection{Evolution of the Technology}
+
+The Transformer architecture was initially developed for sequence-processing tasks in natural language processing. Its success led to its application in computer vision, speech processing, time-series analysis, and multimodal learning.
+\begin{figure}[H]
+\centering
+\includegraphics[width=.4\columnwidth]{scopus 11th.png}
+\caption{Figure title 2}
+\label{fig:workflow_overall}
+\end{figure}
+Researchers later adapted the architecture for structured data by treating individual features as tokens. Early attention-based tabular models focused mainly on feature selection. Later models introduced contextual categorical embeddings, feature tokenization, intersample attention, and self-supervised pre-training.
+
+\subsection{Important Characteristics}
+
+Tabular Transformers are characterized by their ability to process heterogeneous features and capture complex feature interactions. They support end-to-end learning and can generate contextual representations of individual attributes.
+
+Other important characteristics include parallel processing, multi-head attention, compatibility with pre-training, integration with other deep learning models, and adaptability to classification and regression problems.
+
+\newpage
+% 4 TECHNICAL OVERVIEW
+\section{\centering TECHNICAL OVERVIEW OF TITLE}
+
+\subsection{Overview}
+
+A typical Tabular Transformer converts the columns of a table into feature tokens. These tokens are passed through a series of Transformer encoder blocks. Each encoder block applies multi-head self-attention and a feed-forward neural network.
+
+The final representation is given to an output layer that produces the required prediction. A sigmoid or softmax activation is commonly used for classification, while a linear output layer is used for regression.
+
+\subsection{Architecture}
+
+The general architecture of a Tabular Transformer consists of the following stages:
+
+\begin{enumerate}
+    \item Input and preprocessing layer
+    \item Numerical and categorical feature encoding
+    \item Feature tokenization and embedding
+    \item Transformer encoder blocks
+    \item Feature aggregation or classification token
+    \item Fully connected prediction layer
+    \item Output layer
+\end{enumerate}
+
+Residual connections and layer normalization are generally used within each Transformer encoder block to support stable and efficient training.
+
+\subsection{Major Components}
+
+The main components of a Tabular Transformer are the feature tokenizer, embedding layer, self-attention layer, multi-head attention mechanism, feed-forward network, normalization layer, residual connections, and prediction head.
+
+The feature tokenizer converts each input feature into a vector representation. The self-attention layer identifies relationships among these vectors. The feed-forward network transforms the attention output, while the prediction head generates the final result.
+
+\subsection{Working Principle}
+
+For every input record, categorical features are converted into embedding vectors. Numerical values are normalized and projected into the same embedding dimension. A unique column or feature embedding may be added to preserve the identity of each feature.
+
+The resulting tokens are passed through the Transformer encoder. Within the self-attention layer, each token is transformed into query, key, and value vectors. The attention operation can be represented as:
+
+\begin{equation}
+\operatorname{Attention}(Q,K,V)
+=
+\operatorname{softmax}
+\left(
+\frac{QK^{T}}{\sqrt{d_k}}
+\right)V,
+\end{equation}
+
+where $Q$, $K$, and $V$ represent the query, key, and value matrices, respectively, and $d_k$ represents the dimension of the key vectors.
+
+The attention output captures relationships among the features. After processing through several encoder layers, the final representation is passed to a prediction layer.
+
+\subsection{Techniques and Technologies Used}
+
+Tabular Transformer systems commonly use feature scaling, categorical encoding, embedding layers, self-attention, dropout, residual connections, layer normalization, and gradient-based optimization.
+
+Optimizers such as Adam and AdamW are frequently used during training. Regularization methods such as dropout, weight decay, and early stopping help reduce overfitting. The models are commonly implemented using deep learning frameworks such as PyTorch and TensorFlow.
+
+\subsection{Operational Process}
+
+The operational process begins with the collection and preprocessing of tabular data. Missing values are handled, numerical features are scaled, and categorical values are encoded. The processed features are converted into tokens and supplied to the Transformer encoder.
+
+During training, predictions are compared with actual target values using a suitable loss function. The model parameters are updated through backpropagation. After training, the model is evaluated using appropriate performance measures such as accuracy, precision, recall, F1-score, mean squared error, or area under the receiver operating characteristic curve.
+\newpage
+
+% 5 APPLICATIONS
+\section{\centering APPLICATIONS}
+
+\subsection{Major Application Areas}
+
+Tabular Transformers can be applied to several structured-data problems, including:
+
+\begin{itemize}
+    \item Classification and regression
+    \item Customer behaviour prediction
+    \item Credit-risk assessment
+    \item Fraud and anomaly detection
+    \item Medical diagnosis and risk prediction
+    \item Sales and demand forecasting
+    \item Predictive maintenance
+    \item Student-performance prediction
+\end{itemize}
+
+\subsection{Real-World Applications}
+
+In healthcare, Tabular Transformers can analyse patient records, laboratory measurements, demographic information, and clinical observations. In finance, they can support loan approval, risk assessment, fraud detection, and customer segmentation.
+
+In education, they can be used to predict student performance and identify learners requiring additional support. In retail, they can help forecast demand, recommend products, and analyse customer purchasing patterns.
+
+\subsection{Industrial Applications}
+
+Industrial organisations generate large amounts of structured data through machines, sensors, production systems, and business operations. Tabular Transformers can support equipment-failure prediction, quality inspection, supply-chain analysis, resource allocation, and predictive maintenance.
+
+They can also be integrated with text, image, and time-series models to develop multimodal decision-support systems.
+
+\subsection{Case Studies}
+
+A common healthcare case study involves predicting the risk of a disease using patient demographics, symptoms, and laboratory findings. A Tabular Transformer can learn interactions among these clinical variables and produce a risk score.
+
+In banking, the model can analyse income, transaction history, repayment behaviour, and account information to predict credit risk. In manufacturing, it can process machine settings and operational measurements to predict equipment failure or product defects.
+
+\newpage
+% 6 ADVANTAGES AND LIMITATIONS
+\section{\centering ADVANTAGES AND LIMITATIONS}
+
+\subsection{Advantages}
+
+The major advantages of Tabular Transformers include:
+
+\begin{itemize}
+    \item Ability to capture complex relationships among features.
+    \item Effective processing of numerical and categorical variables.
+    \item Reduced dependence on manual feature engineering.
+    \item Support for contextual feature representations.
+    \item Suitability for transfer learning and self-supervised pre-training.
+    \item Possibility of integration with text, image, and time-series models.
+    \item Applicability to both classification and regression tasks.
+\end{itemize}
+
+\subsection{Limitations}
+
+Tabular Transformers generally require more computational resources than traditional machine learning models. They may also require large datasets to provide stable performance. On small datasets, tree-based models can outperform Transformer-based models.
+
+Other limitations include long training time, sensitivity to hyperparameters, risk of overfitting, and difficulty in explaining individual predictions.
+
+\subsection{Technical Challenges}
+
+The major technical challenges include missing values, noisy observations, imbalanced classes, high-cardinality categorical features, and differences in the scales of numerical variables.
+
+The computational cost of attention increases with the number of features. Selecting an appropriate embedding dimension, number of attention heads, number of encoder layers, and learning rate is also challenging. Effective methods are required to make these models suitable for resource-constrained environments.
+
+\subsection{Ethical and Social Considerations}
+
+When Tabular Transformers are used in healthcare, banking, employment, or education, biased training data can result in unfair predictions. Sensitive personal information must be protected during data collection, model training, and deployment.
+
+The predictions generated by the model should be transparent and interpretable, especially when they influence important decisions. Appropriate data-governance, privacy, security, and fairness measures must therefore be incorporated into the system.
+
+\newpage
+% 7 RECENT DEVELOPMENTS AND FUTURE SCOPE
+\section{\centering RECENT DEVELOPMENTS AND FUTURE SCOPE}
+
+\subsection{Recent Developments}
+
+Recent studies have introduced improved feature-tokenization methods, efficient attention mechanisms, self-supervised learning techniques, and hybrid architectures. Pre-training methods allow models to learn general representations from unlabelled tabular data before being fine-tuned for a particular task.
+
+Researchers are also exploring foundation models that can perform predictions across different tabular datasets with limited task-specific training.
+
+\subsection{Emerging Trends}
+
+Emerging trends include automated feature representation, multimodal learning, explainable Tabular Transformers, federated learning, privacy-preserving training, and synthetic tabular-data generation.
+
+Another important trend is the integration of Transformer models with tree-based algorithms. Such hybrid models attempt to combine the strong predictive performance of decision trees with the representation-learning ability of Transformers.
+
+\subsection{Future Enhancements}
+
+Future Tabular Transformer models may use more computationally efficient attention mechanisms and require fewer training samples. Improved methods for handling missing values and high-cardinality categorical variables can further enhance model performance.
+
+The development of lightweight architectures may support deployment on mobile and edge devices. Better explainability techniques can also help users understand how individual features influence model predictions.
+
+\subsection{Future Research Directions}
+
+Future research can focus on developing general-purpose pre-trained models for tabular data. Additional studies are required to evaluate these models across different domains and dataset sizes.
+
+Important research directions include interpretable attention mechanisms, privacy-preserving learning, uncertainty estimation, fairness-aware modelling, federated Tabular Transformers, and multimodal systems combining tabular data with text and images.
+
+\newpage
+% 8 CONCLUSION
+\section{\centering CONCLUSION}
+
+Tabular Transformers extend the capabilities of the Transformer architecture to structured data. They represent individual features as tokens and apply self-attention to learn complex relationships among numerical and categorical attributes. Models such as TabTransformer, FT-Transformer, SAINT, and TabNet demonstrate the potential of attention-based learning for tabular-data analysis.
+
+These models offer several advantages, including contextual feature representation, reduced manual feature engineering, and compatibility with multimodal learning. However, they also face limitations related to computational complexity, data requirements, interpretability, and hyperparameter selection.
+
+Tabular Transformers represent an important direction in modern machine learning. With improvements in efficiency, explainability, pre-training, and privacy protection, they are expected to become increasingly useful in healthcare, finance, education, manufacturing, and other data-intensive fields.
+% REFERENCES
+\clearpage
+
+
+
+% %%%%%%%%%%%%%%%%%%%%%%% STLSTM %%%%%%%%%%%%%%%%%%%%%%%%
+
+%%%%%%%%%%%%%% Conclusion %%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+
+
+
+

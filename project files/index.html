@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgriDirect - Direct Agricultural Marketplace</title>
+    <meta name="description" content="Connect farmers with buyers, optimize pricing, and reduce waste.">
+    <link rel="stylesheet" href="style.css">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        .hero {
+            position: relative;
+            padding: 120px 0;
+            text-align: center;
+            background: linear-gradient(rgba(15, 23, 42, 0.7), rgba(15, 23, 42, 0.7)), url('https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&q=80') center/cover;
+            color: white;
+            min-height: 500px;
+            display: flex;
+            align-items: center;
+        }
+        .hero h1 {
+            font-size: 56px;
+            line-height: 1.2;
+            margin-bottom: 24px;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container flex justify-between items-center">
+            <a href="index.html" class="logo">
+                <i data-lucide="leaf"></i> AgriDirect
+            </a>
+            <div class="nav-links">
+                <a href="#how" style="margin-top: 8px;">How it Works</a>
+                <a href="#about" style="margin-top: 8px;">About</a>
+            </div>
+            <div class="flex gap-4">
+                <a href="seller-login.html" class="btn btn-outline">Seller Login</a>
+                <a href="buyer-login.html" class="btn btn-primary">Buyer Login</a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="container">
+            <h1>"Smarter pricing. <span class="text-primary">Less waste.</span><br/> Better returns for farmers."</h1>
+            <p style="font-size: 20px; opacity: 0.9; max-width: 650px; margin: 0 auto 40px;">Empowering the agricultural ecosystem with a direct-to-buyer platform that ensures transparency and fair value for every harvest.</p>
+            <div class="flex justify-center gap-6">
+                <a href="seller-login.html" class="btn" style="background:#22c55e; color:white; padding: 16px 32px; font-size: 16px;">
+                    <i data-lucide="tractor" style="margin-right:8px;"></i> I AM A SELLER
+                </a>
+                <a href="buyer-login.html" class="btn" style="background:#78350f; color:white; padding: 16px 32px; font-size: 16px;">
+                    <i data-lucide="shopping-bag" style="margin-right:8px;"></i> I AM A BUYER
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <section id="how" style="padding: 100px 0; background-color: var(--bg-card);">
+        <div class="container text-center">
+            <h2 style="font-size:40px; margin-bottom: 16px;">How it Works</h2>
+            <p class="text-muted" style="margin-bottom: 64px; font-size: 18px;">Three simple steps to bridge the gap between farms and dining tables.</p>
+            
+            <div class="grid grid-cols-3 gap-8 text-center" style="margin-bottom: 48px;">
+                <div class="flex flex-col items-center">
+                    <div style="background:#dcfce7; padding:20px; border-radius:50%; color:var(--primary); margin-bottom:24px;">
+                        <i data-lucide="user-plus" width="32" height="32"></i>
+                    </div>
+                    <h3 style="margin-bottom:12px; font-size: 20px;">Register Profile</h3>
+                    <p class="text-muted">Farmers and buyers create verified profiles.</p>
+                </div>
+                <div class="flex flex-col items-center">
+                    <div style="background:#dcfce7; padding:20px; border-radius:50%; color:var(--primary); margin-bottom:24px;">
+                        <i data-lucide="list" width="32" height="32"></i>
+                    </div>
+                    <h3 style="margin-bottom:12px; font-size: 20px;">List or Browse</h3>
+                    <p class="text-muted">Sellers list harvests, buyers browse available crops.</p>
+                </div>
+                <div class="flex flex-col items-center">
+                    <div style="background:#dcfce7; padding:20px; border-radius:50%; color:var(--primary); margin-bottom:24px;">
+                        <i data-lucide="trending-up" width="32" height="32"></i>
+                    </div>
+                    <h3 style="margin-bottom:12px; font-size: 20px;">Direct Transaction</h3>
+                    <p class="text-muted">Smart algorithms suggest fair prices based on local market trends.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="flex items-center justify-center gap-2" style="font-size:24px; font-weight:700; margin-bottom:16px; color:var(--primary);">
+                <i data-lucide="leaf"></i> AgriDirect
+            </div>
+            <p class="text-muted">© 2026 AgriDirect Platform. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>

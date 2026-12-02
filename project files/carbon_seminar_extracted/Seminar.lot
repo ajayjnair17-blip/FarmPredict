@@ -1,0 +1,5 @@
+\contentsline {table}{\numberline {1}{\ignorespaces Comparative summary of existing building carbon emission prediction approaches}}{8}{table.caption.4}%
+\contentsline {table}{\numberline {2}{\ignorespaces Monitored building operational parameters and mathematical representations}}{17}{table.caption.6}%
+\contentsline {table}{\numberline {3}{\ignorespaces Hyperparameter and structural configurations of BPNN and LSTM models}}{20}{table.caption.9}%
+\contentsline {table}{\numberline {4}{\ignorespaces Representative sample of preprocessed building operational test set observations \cite {xu2025accuracy}}}{21}{table.caption.10}%
+\contentsline {table}{\numberline {5}{\ignorespaces Comprehensive performance benchmarking across benchmarked models}}{27}{table.caption.13}%

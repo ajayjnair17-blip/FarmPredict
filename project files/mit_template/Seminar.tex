@@ -1,0 +1,255 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% PROJECT REPORT LaTeX TEMPLATE
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\documentclass[12pt,oneside,a4paper]{extarticle}
+
+%================================================
+% PAGE LAYOUT AND FONT
+%================================================
+
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+
+% Times New Roman-like font
+\usepackage{tgtermes}
+\usepackage{mathptmx}
+
+\usepackage{setspace}
+\onehalfspacing
+
+\usepackage{ragged2e}
+\usepackage{changepage}
+
+\newcommand*\nobreakhyphen{%
+    \hbox{-}\nobreak\hskip\z@skip
+}
+
+%================================================
+% MATHEMATICS
+%================================================
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{xparse}
+
+%================================================
+% COLOURS AND HYPERLINKS
+%================================================
+
+\usepackage[dvipsnames]{xcolor}
+\usepackage[hidelinks]{hyperref}
+
+\usepackage{soul}
+\usepackage{tcolorbox}
+\tcbuselibrary{breakable}
+
+%================================================
+% REFERENCES
+%================================================
+
+\usepackage[numbers,sort&compress]{natbib}
+
+
+
+%================================================
+% FIGURES AND TABLES
+%================================================
+
+\usepackage{graphicx}
+\graphicspath{{Pictures/}}
+
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{adjustbox}
+\usepackage{subcaption}
+
+\usepackage[
+    labelfont=bf,
+    textfont=md
+]{caption}
+
+\newcolumntype{x}[1]{%
+    >{\centering\arraybackslash\hspace{0pt}}p{#1}
+}
+
+%================================================
+% TIKZ AND GRAPHS
+%================================================
+
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+%================================================
+% LISTS
+%================================================
+
+\usepackage[shortlabels]{enumitem}
+
+%================================================
+% ALGORITHMS
+%================================================
+
+\usepackage{algorithm}
+\usepackage[noend]{algpseudocode}
+
+%================================================
+% SOURCE-CODE LISTINGS
+%================================================
+
+\usepackage{listings}
+\usepackage{textcomp}
+
+%================================================
+% ADDITIONAL PACKAGES
+%================================================
+
+\usepackage{pdfpages}
+\usepackage{afterpage}
+\usepackage{etoolbox}
+\usepackage{ifthen}
+\usepackage{datetime}
+\usepackage{tfrupee}
+\usepackage{imakeidx}
+
+%================================================
+% TABLE OF CONTENTS
+%================================================
+
+\usepackage{tocloft}
+
+\makeatletter
+
+\renewcommand{\tableofcontents}{%
+    \null\hfill
+    \textbf{\Large\contentsname}
+    \hfill\null\par
+    \@mkboth
+    {\MakeUppercase\contentsname}
+    {\MakeUppercase\contentsname}%
+    \@starttoc{toc}%
+}
+
+\renewcommand{\contentsname}{%
+    \hfill\bfseries\Large CONTENTS\hfill
+}
+
+\renewcommand{\cftaftertoctitle}{\hfill}
+
+\makeatother
+
+%================================================
+% SECTION NUMBERING
+%================================================
+
+\setcounter{secnumdepth}{5}
+\setcounter{tocdepth}{5}
+
+%================================================
+% EXTRA SUBSECTION LEVELS
+%================================================
+
+\makeatletter
+
+\newcommand\subsubsubsection{%
+    \@startsection
+    {paragraph}
+    {4}
+    {\z@}
+    {-2.5ex\@plus -1ex \@minus -.25ex}
+    {1.25ex\@plus .25ex}
+    {\normalfont\normalsize\bfseries}
+}
+
+\newcommand\subsubsubsubsection{%
+    \@startsection
+    {subparagraph}
+    {5}
+    {\z@}
+    {-2.5ex\@plus -1ex \@minus -.25ex}
+    {1.25ex\@plus .25ex}
+    {\normalfont\normalsize\bfseries}
+}
+
+\makeatother
+
+%================================================
+% HEADER AND FOOTER
+%================================================
+
+\usepackage{fancyhdr}
+
+\setlength{\headheight}{16pt}
+\setlength{\footskip}{30pt}
+
+\fancypagestyle{projectstyle}{%
+
+    % Clear all existing header and footer fields
+    \fancyhf{}
+
+    % Header
+    \fancyhead[L]{%
+        \footnotesize
+        \textbf{Department of Computer Science and Engineering}
+    }
+
+    \fancyhead[R]{%
+        \footnotesize
+        \textbf{Seminar Title}
+    }
+
+    % Footer
+    \fancyfoot[L]{%
+        \footnotesize
+        \textbf{Mahaguru Institute of Technology}
+    }
+
+    \fancyfoot[R]{%
+        \footnotesize
+        \textbf{\thepage}
+    }
+
+    % Header and footer lines
+    \renewcommand{\headrulewidth}{0.4pt}
+    \renewcommand{\footrulewidth}{0.4pt}
+}
+
+%================================================
+% DOCUMENT
+%================================================
+
+\begin{document}
+
+\onehalfspacing
+
+%================================================
+% PRELIMINARY PAGES
+% NO HEADER OR FOOTER
+%================================================
+
+\pagestyle{empty}
+
+\input{Source/Titlepage}
+\input{Source/Titlepage}
+\input{Source/Data}
+\input{Source/Vision_Mission_PEO_PO_PSO}
+\input{Source/certificate}
+\input{Source/acknowledgement}
+
+% Contents, List of Figures, List of Tables,
+% Abstract and Introduction are inside this file.
+%
+% The header and footer will be activated inside
+% this file immediately before Introduction.
+
+\input{Source/Content (1)}
+
+% Header and footer will continue for Bibliography
+\input{Source/Bibliography}
+
+\end{document}

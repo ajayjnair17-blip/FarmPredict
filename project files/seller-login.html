@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seller Login — AgriDirect</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        :root {
+            --primary: #22c55e;
+            --primary-dark: #16a34a;
+            --primary-glow: rgba(34,197,94,0.25);
+            --bg: #0f172a;
+            --bg-card: #1e293b;
+            --bg-input: #0f172a;
+            --border: #334155;
+            --text: #f1f5f9;
+            --text-muted: #94a3b8;
+            --danger: #ef4444;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            align-items: stretch;
+        }
+
+        /* ─── Left panel ─── */
+        .panel-left {
+            width: 45%;
+            background: linear-gradient(135deg, #0a3d1f 0%, #0f172a 40%, #052e16 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 60px 48px;
+            position: relative;
+            overflow: hidden;
+        }
+        .panel-left::before {
+            content: '';
+            position: absolute;
+            width: 500px; height: 500px;
+            background: radial-gradient(circle, rgba(34,197,94,0.15) 0%, transparent 70%);
+            top: -100px; left: -100px;
+        }
+        .panel-left::after {
+            content: '';
+            position: absolute;
+            width: 400px; height: 400px;
+            background: radial-gradient(circle, rgba(34,197,94,0.1) 0%, transparent 70%);
+            bottom: -80px; right: -80px;
+        }
+        .brand {
+            display: flex; align-items: center; gap: 12px;
+            font-size: 28px; font-weight: 800; color: var(--primary);
+            margin-bottom: 48px; position: relative; z-index: 1;
+        }
+        .brand i { width: 32px; height: 32px; }
+        .panel-left h1 {
+            font-size: 42px; font-weight: 800; line-height: 1.2;
+            text-align: center; position: relative; z-index: 1;
+            background: linear-gradient(135deg, #fff 0%, #bbf7d0 100%);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            margin-bottom: 20px;
+        }
+        .panel-left p {
+            color: #86efac; font-size: 16px; text-align: center;
+            position: relative; z-index: 1; line-height: 1.7; max-width: 340px;
+        }
+        .feature-list {
+            list-style: none; margin-top: 40px; position: relative; z-index: 1;
+            display: flex; flex-direction: column; gap: 14px;
+        }
+        .feature-list li {
+            display: flex; align-items: center; gap: 10px;
+            font-size: 14px; color: #bbf7d0;
+        }
+        .feature-list li span.dot {
+            width: 8px; height: 8px; border-radius: 50%;
+            background: var(--primary); flex-shrink: 0;
+            box-shadow: 0 0 8px var(--primary);
+        }
+
+        /* ─── Right panel ─── */
+        .panel-right {
+            flex: 1;
+            display: flex; flex-direction: column;
+            justify-content: center; align-items: center;
+            padding: 60px 48px;
+        }
+        .auth-box {
+            width: 100%; max-width: 440px;
+        }
+
+        /* Tabs */
+        .tab-bar {
+            display: flex;
+            background: var(--bg-card);
+            border-radius: 12px;
+            padding: 4px;
+            margin-bottom: 32px;
+            border: 1px solid var(--border);
+        }
+        .tab-btn {
+            flex: 1; padding: 10px;
+            border: none; background: transparent;
+            color: var(--text-muted); font-size: 14px; font-weight: 600;
+            border-radius: 9px; cursor: pointer;
+            transition: background 0.2s, color 0.2s;
+            font-family: 'Inter', sans-serif;
+        }
+        .tab-btn.active {
+            background: var(--primary);
+            color: #fff;
+            box-shadow: 0 2px 12px var(--primary-glow);
+        }
+
+        /* Form */
+        .form-title {
+            font-size: 24px; font-weight: 700; margin-bottom: 6px;
+        }
+        .form-sub {
+            color: var(--text-muted); font-size: 14px; margin-bottom: 28px;
+        }
+        .form-group { margin-bottom: 18px; }
+        label {
+            display: block; font-size: 13px; font-weight: 600;
+            color: var(--text-muted); margin-bottom: 6px;
+            text-transform: uppercase; letter-spacing: 0.5px;
+        }
+        .input-wrap {
+            position: relative;
+        }
+        .input-wrap i {
+            position: absolute; left: 14px; top: 50%; transform: translateY(-50%);
+            width: 16px; height: 16px; color: var(--text-muted); pointer-events: none;
+        }
+        input[type="text"], input[type="email"], input[type="password"], select.field-select {
+            width: 100%; padding: 12px 16px 12px 40px;
+            background: var(--bg-input); border: 1.5px solid var(--border);
+            border-radius: 10px; color: var(--text); font-size: 14px;
+            font-family: 'Inter', sans-serif;
+            transition: border-color 0.2s, box-shadow 0.2s;
+            outline: none;
+            -webkit-appearance: none;
+        }
+        input:focus, select.field-select:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px var(--primary-glow);
+        }
+        select.field-select option { background: #1e293b; }
+
+        .btn-auth {
+            width: 100%; padding: 14px;
+            background: var(--primary); color: white;
+            border: none; border-radius: 10px;
+            font-size: 15px; font-weight: 700;
+            cursor: pointer; transition: background 0.2s, transform 0.1s, box-shadow 0.2s;
+            font-family: 'Inter', sans-serif;
+            box-shadow: 0 4px 20px var(--primary-glow);
+            display: flex; align-items: center; justify-content: center; gap: 8px;
+            margin-top: 6px;
+        }
+        .btn-auth:hover { background: var(--primary-dark); transform: translateY(-1px); box-shadow: 0 8px 28px var(--primary-glow); }
+        .btn-auth:active { transform: translateY(0); }
+
+        .back-link {
+            text-align: center; margin-top: 20px;
+            font-size: 13px; color: var(--text-muted);
+        }
+        .back-link a { color: var(--primary); text-decoration: none; font-weight: 600; }
+        .back-link a:hover { text-decoration: underline; }
+
+        /* Notification toast */
+        #toast {
+            position: fixed; top: 24px; right: 24px;
+            background: var(--bg-card); border: 1px solid var(--border);
+            border-radius: 12px; padding: 14px 20px;
+            display: flex; align-items: center; gap: 10px;
+            font-size: 14px; font-weight: 500;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+            transform: translateY(-80px); opacity: 0;
+            transition: transform 0.4s cubic-bezier(.34,1.56,.64,1), opacity 0.3s;
+            z-index: 999; min-width: 280px;
+        }
+        #toast.show { transform: translateY(0); opacity: 1; }
+        #toast.success { border-color: var(--primary); }
+        #toast.error { border-color: var(--danger); }
+        #toast .toast-icon { font-size: 20px; }
+
+        /* Error msg */
+        .err-msg {
+            color: #fca5a5; font-size: 13px; margin-top: 6px;
+            display: none;
+        }
+        .err-msg.show { display: block; }
+
+        /* Form tabs content */
+        .form-panel { display: none; }
+        .form-panel.active { display: block; }
+
+        /* Row layout for 2 inputs */
+        .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+        @media (max-width: 768px) {
+            body { flex-direction: column; }
+            .panel-left { width: 100%; padding: 40px 24px; }
+            .panel-left h1 { font-size: 28px; }
+            .panel-right { padding: 40px 24px; }
+            .row-2 { grid-template-columns: 1fr; }
+        }
+
+        /* Animated background blobs */
+        .blob {
+            position: absolute; border-radius: 50%; filter: blur(80px);
+            opacity: 0.08; animation: blobFloat 8s ease-in-out infinite;
+        }
+        .blob-1 { width: 300px; height: 300px; background: #22c55e; top: 10%; left: 60%; animation-delay: 0s; }
+        .blob-2 { width: 200px; height: 200px; background: #16a34a; bottom: 20%; right: 10%; animation-delay: 3s; }
+        @keyframes blobFloat {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-20px) scale(1.05); }
+        }
+    </style>
+</head>
+<body>
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+
+    <!-- Left decorative panel -->
+    <div class="panel-left">
+        <div class="brand">
+            <i data-lucide="leaf"></i> AgriDirect
+        </div>
+        <h1>Sell Smarter.<br/>Earn Better.</h1>
+        <p>Join thousands of farmers who are getting fair prices for their harvests by connecting directly with verified buyers.</p>
+        <ul class="feature-list">
+            <li><span class="dot"></span> AI-powered price predictions</li>
+            <li><span class="dot"></span> Direct buyer connections & chat</li>
+            <li><span class="dot"></span> Real-time market trends</li>
+            <li><span class="dot"></span> Shelf-life alerts & inventory</li>
+            <li><span class="dot"></span> Instant UPI payouts</li>
+        </ul>
+    </div>
+
+    <!-- Right auth panel -->
+    <div class="panel-right">
+        <div class="auth-box">
+            <!-- Tab bar -->
+            <div class="tab-bar">
+                <button class="tab-btn active" id="tabLogin" onclick="switchTab('login')">Sign In</button>
+                <button class="tab-btn" id="tabRegister" onclick="switchTab('register')">Create Account</button>
+            </div>
+
+            <!-- LOGIN FORM -->
+            <div class="form-panel active" id="panelLogin">
+                <div class="form-title">Welcome back, Farmer 👋</div>
+                <div class="form-sub">Log in to your seller account to manage listings and connect with buyers.</div>
+
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <div class="input-wrap">
+                        <i data-lucide="mail"></i>
+                        <input type="email" id="loginEmail" placeholder="rajan@farm.in" autocomplete="email">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <div class="input-wrap">
+                        <i data-lucide="lock"></i>
+                        <input type="password" id="loginPassword" placeholder="••••••••" autocomplete="current-password">
+                    </div>
+                    <div class="err-msg" id="loginErr">Invalid email or password. Please try again.</div>
+                </div>
+
+                <button class="btn-auth" onclick="doLogin()">
+                    <i data-lucide="log-in" style="width:16px;height:16px;"></i>
+                    Sign In to Seller Dashboard
+                </button>
+
+                <div class="back-link" style="margin-top:16px;">
+                    Don't have an account? <a href="#" onclick="switchTab('register')">Create one</a>
+                </div>
+                <div class="back-link">
+                    <a href="index.html">← Back to Home</a>
+                </div>
+            </div>
+
+            <!-- REGISTER FORM -->
+            <div class="form-panel" id="panelRegister">
+                <div class="form-title">Create Seller Account</div>
+                <div class="form-sub">Register as a verified seller and list your crops to thousands of buyers.</div>
+
+                <div class="row-2">
+                    <div class="form-group">
+                        <label>First Name</label>
+                        <div class="input-wrap">
+                            <i data-lucide="user"></i>
+                            <input type="text" id="regFirstName" placeholder="Rajan">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Last Name</label>
+                        <div class="input-wrap">
+                            <i data-lucide="user"></i>
+                            <input type="text" id="regLastName" placeholder="Kumar">
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <div class="input-wrap">
+                        <i data-lucide="mail"></i>
+                        <input type="email" id="regEmail" placeholder="rajan@farm.in">
+                    </div>
+                </div>
+                <div class="row-2">
+                    <div class="form-group">
+                        <label>Phone Number</label>
+                        <div class="input-wrap">
+                            <i data-lucide="phone"></i>
+                            <input type="text" id="regPhone" placeholder="+91 98765 43210">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>State</label>
+                        <div class="input-wrap">
+                            <i data-lucide="map-pin"></i>
+                            <select id="regState" class="field-select">
+                                <option value="">Select State</option>
+                                <option>Tamil Nadu</option>
+                                <option>Maharashtra</option>
+                                <option>Punjab</option>
+                                <option>Uttar Pradesh</option>
+                                <option>Karnataka</option>
+                                <option>Andhra Pradesh</option>
+                                <option>Rajasthan</option>
+                                <option>Gujarat</option>
+                                <option>West Bengal</option>
+                                <option>Madhya Pradesh</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Farm / Business Name</label>
+                    <div class="input-wrap">
+                        <i data-lucide="landmark"></i>
+                        <input type="text" id="regFarmName" placeholder="Rajan's Organic Farm">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Main Crops (comma separated)</label>
+                    <div class="input-wrap">
+                        <i data-lucide="sprout"></i>
+                        <input type="text" id="regCrops" placeholder="Rice, Tomatoes, Sugarcane">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <div class="input-wrap">
+                        <i data-lucide="lock"></i>
+                        <input type="password" id="regPassword" placeholder="Min 6 characters">
+                    </div>
+                    <div class="err-msg" id="regErr">Please fill in all required fields correctly.</div>
+                </div>
+
+                <button class="btn-auth" onclick="doRegister()">
+                    <i data-lucide="user-plus" style="width:16px;height:16px;"></i>
+                    Create My Seller Account
+                </button>
+
+                <div class="back-link" style="margin-top:16px;">
+                    Already have an account? <a href="#" onclick="switchTab('login')">Sign in</a>
+                </div>
+                <div class="back-link">
+                    <a href="index.html">← Back to Home</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast">
+        <span class="toast-icon" id="toastIcon">✅</span>
+        <span id="toastMsg">Account created!</span>
+    </div>
+
+<script>
+    lucide.createIcons();
+
+    function switchTab(tab) {
+        document.getElementById('panelLogin').classList.toggle('active', tab === 'login');
+        document.getElementById('panelRegister').classList.toggle('active', tab === 'register');
+        document.getElementById('tabLogin').classList.toggle('active', tab === 'login');
+        document.getElementById('tabRegister').classList.toggle('active', tab === 'register');
+    }
+
+    function showToast(msg, type = 'success') {
+        const t = document.getElementById('toast');
+        document.getElementById('toastMsg').innerText = msg;
+        document.getElementById('toastIcon').innerText = type === 'success' ? '✅' : '❌';
+        t.className = 'show ' + type;
+        setTimeout(() => t.className = '', 3500);
+    }
+
+    // ── Helper: get sellers registry from localStorage ──
+    function getSellers() {
+        return JSON.parse(localStorage.getItem('agridirect_sellers') || '[]');
+    }
+    function saveSellers(arr) {
+        localStorage.setItem('agridirect_sellers', JSON.stringify(arr));
+    }
+
+    // ── LOGIN ──
+    function doLogin() {
+        const email = document.getElementById('loginEmail').value.trim();
+        const pass  = document.getElementById('loginPassword').value;
+        const errEl = document.getElementById('loginErr');
+        errEl.classList.remove('show');
+
+        if (!email || !pass) {
+            errEl.innerText = 'Please enter your email and password.';
+            errEl.classList.add('show');
+            return;
+        }
+
+        const sellers = getSellers();
+        const seller = sellers.find(s => s.email.toLowerCase() === email.toLowerCase() && s.password === pass);
+
+        if (!seller) {
+            errEl.innerText = 'Invalid email or password.';
+            errEl.classList.add('show');
+            return;
+        }
+
+        // Store current session
+        localStorage.setItem('agridirect_current_seller', JSON.stringify(seller));
+        showToast(`Welcome back, ${seller.firstName}! 👋`);
+        setTimeout(() => {
+            window.location.href = 'seller.html';
+        }, 1200);
+    }
+
+    // ── REGISTER ──
+    function doRegister() {
+        const firstName = document.getElementById('regFirstName').value.trim();
+        const lastName  = document.getElementById('regLastName').value.trim();
+        const email     = document.getElementById('regEmail').value.trim();
+        const phone     = document.getElementById('regPhone').value.trim();
+        const state     = document.getElementById('regState').value;
+        const farmName  = document.getElementById('regFarmName').value.trim();
+        const crops     = document.getElementById('regCrops').value.trim();
+        const password  = document.getElementById('regPassword').value;
+        const errEl     = document.getElementById('regErr');
+        errEl.classList.remove('show');
+
+        if (!firstName || !lastName || !email || !state || !farmName || !password) {
+            errEl.innerText = 'Please fill in all required fields.';
+            errEl.classList.add('show');
+            return;
+        }
+        if (password.length < 6) {
+            errEl.innerText = 'Password must be at least 6 characters.';
+            errEl.classList.add('show');
+            return;
+        }
+
+        const sellers = getSellers();
+        if (sellers.find(s => s.email.toLowerCase() === email.toLowerCase())) {
+            errEl.innerText = 'An account with this email already exists. Please sign in.';
+            errEl.classList.add('show');
+            return;
+        }
+
+        // Build seller profile visible to buyers
+        const bgColors = ['22c55e','16a34a','15803d','166534','065f46','047857'];
+        const bg = bgColors[sellers.length % bgColors.length];
+        const initials = (firstName[0] + (lastName[0] || '')).toUpperCase();
+        const rating = (4.5 + Math.random() * 0.5).toFixed(1);
+        const distKm = Math.floor(Math.random() * 60) + 5;
+
+        const newSeller = {
+            id: 'seller_' + Date.now(),
+            firstName, lastName,
+            fullName: firstName + ' ' + lastName,
+            email, phone, state, farmName,
+            crops: crops || 'General Produce',
+            password,
+            avatar: `https://ui-avatars.com/api/?name=${initials}&background=${bg}&color=fff`,
+            rating,
+            distKm,
+            registeredAt: new Date().toISOString(),
+            isNew: true
+        };
+
+        sellers.push(newSeller);
+        saveSellers(sellers);
+        localStorage.setItem('agridirect_current_seller', JSON.stringify(newSeller));
+
+        showToast(`Account created! Welcome, ${firstName}! 🎉`);
+        setTimeout(() => {
+            window.location.href = 'seller.html';
+        }, 1400);
+    }
+
+    // Allow Enter key on login
+    document.addEventListener('keydown', e => {
+        if (e.key === 'Enter') {
+            const panelLogin = document.getElementById('panelLogin');
+            if (panelLogin.classList.contains('active')) doLogin();
+            else doRegister();
+        }
+    });
+</script>
+</body>
+</html>

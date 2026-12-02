@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seller Dashboard - AgriDirect</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        .section { display: none; }
+        .section.active { display: block; }
+        .shelf-bar { height: 8px; border-radius: 4px; background: #e2e8f0; overflow: hidden; margin-top: 6px; }
+        .shelf-fill { height: 100%; border-radius: 4px; }
+        .nearby-card { border: 1px solid var(--border); border-radius: var(--radius-md); padding: 14px; display: flex; align-items: center; gap: 12px; transition: background 0.2s; }
+        .nearby-card:hover { background: #f0fdf4; cursor: pointer; }
+        .crop-tag { display: inline-block; padding: 2px 8px; border-radius: 99px; font-size: 11px; font-weight: 600; background: #dcfce7; color: #15803d; margin: 2px; }
+        .payout-row { display: flex; justify-content: space-between; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--border); }
+        .trend-chip { display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; border-radius: 99px; font-size: 12px; font-weight: 600; }
+    </style>
+</head>
+<body>
+<div class="dashboard-wrapper">
+    <!-- SIDEBAR -->
+    <aside class="sidebar" style="display:flex; flex-direction:column;">
+        <div class="logo" style="font-size:20px; font-weight:700; color:var(--primary); display:flex; align-items:center; gap:8px; margin-bottom:40px;">
+            <i data-lucide="leaf"></i> AgriDirect
+        </div>
+        <nav class="sidebar-nav">
+            <a href="#" class="sidebar-item active" onclick="showSection('dashboard',this)"><i data-lucide="layout-dashboard"></i> Dashboard</a>
+            <a href="#" class="sidebar-item" onclick="showSection('inventory',this)"><i data-lucide="package"></i> Inventory</a>
+            <a href="#" class="sidebar-item" onclick="showSection('orders',this)"><i data-lucide="shopping-cart"></i> Orders</a>
+            <a href="#" class="sidebar-item" onclick="showSection('trends',this)"><i data-lucide="bar-chart-2"></i> Market Trends</a>
+            <a href="#" class="sidebar-item" onclick="showSection('payouts',this)"><i data-lucide="credit-card"></i> Payouts</a>
+        </nav>
+        <div style="margin-top:auto; padding-top:40px;">
+            <a href="index.html" class="sidebar-item"><i data-lucide="log-out"></i> Logout</a>
+        </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="dashboard-main">
+        <!-- Header -->
+        <div class="dash-header flex justify-between items-center" style="margin-bottom:24px;">
+            <h2 id="pageTitle">Seller Overview</h2>
+            <div class="flex items-center gap-4">
+                <div style="position:relative;">
+                    <i data-lucide="bell" style="color:var(--text-muted); cursor:pointer;"></i>
+                    <span style="position:absolute; top:-5px; right:-5px; background:var(--danger); width:8px; height:8px; border-radius:50%;"></span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <img id="sellerAvatarImg" src="https://ui-avatars.com/api/?name=Rajan+Farmer&background=22c55e&color=fff" style="width:40px; height:40px; border-radius:50%;">
+                    <div>
+                        <div id="sellerNameTxt" style="font-weight:600; font-size:14px;">Rajan Kumar</div>
+                        <div id="sellerLocationTxt" style="font-size:12px; color:var(--text-muted);">Premium Seller · Tamil Nadu</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ── DASHBOARD SECTION ── -->
+        <div id="section-dashboard" class="section active">
+            <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:16px; margin-bottom:24px;">
+                <div class="card" style="border-left:4px solid var(--primary);">
+                    <div style="font-size:12px; color:var(--text-muted); text-transform:uppercase; margin-bottom:4px;">Today's Revenue</div>
+                    <div class="stat-value">₹0.00</div>
+                    <div style="font-size:13px; color:var(--text-muted);">No sales yet today</div>
+                </div>
+                <div class="card" style="border-left:4px solid #f59e0b;">
+                    <div style="font-size:12px; color:var(--text-muted); text-transform:uppercase; margin-bottom:4px;">Active Listings</div>
+                    <div class="stat-value">0</div>
+                    <div style="font-size:13px; color:var(--text-muted);">Add your first crop listing</div>
+                </div>
+                <div class="card" style="border-left:4px solid #3b82f6;">
+                    <div style="font-size:12px; color:var(--text-muted); text-transform:uppercase; margin-bottom:4px;">Pending Orders</div>
+                    <div class="stat-value">0</div>
+                    <div style="font-size:13px; color:var(--text-muted);">No pending orders</div>
+                </div>
+            </div>
+            <div style="display:grid; grid-template-columns:1fr 2fr; gap:24px; margin-bottom:24px;">
+                <!-- AI Insights -->
+                <div class="card" style="border-left:4px solid var(--primary);">
+                    <div style="color:var(--primary); font-weight:600; font-size:12px; text-transform:uppercase; margin-bottom:12px; display:flex; align-items:center; gap:6px;"><i data-lucide="sparkles" width="14" height="14"></i> AI Price Prediction</div>
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                        <h3 style="margin:0;">What to sell now?</h3>
+                        <select id="cropSelector" style="padding:4px 8px; border-radius:var(--radius-md); border:1px solid var(--border); outline:none; font-size:13px;">
+                            <option value="rice">Rice (Basmati)</option>
+                            <option value="tomato">Tomatoes</option>
+                            <option value="wheat">Organic Wheat</option>
+                            <option value="onion">Onions</option>
+                            <option value="potato">Potatoes</option>
+                        </select>
+                    </div>
+                    <div style="background:#f0fdf4; border-radius:8px; padding:12px; border:1px dashed var(--success); margin-bottom:12px;">
+                        <div style="font-size:11px; color:var(--text-muted); margin-bottom:2px;">Current Market Price</div>
+                        <div id="insightCurrentMarket" style="font-size:18px; font-weight:700; color:var(--text-dark);">₹4,200/quintal</div>
+                        <div style="font-size:11px; color:var(--text-muted); margin-top:6px; margin-bottom:2px;">Predicted Best Time to Sell</div>
+                        <div id="insightBestTime" style="font-size:15px; font-weight:700; color:var(--primary);">This Thursday (+₹320/quintal)</div>
+                        <div id="insightReason" style="font-size:12px; color:var(--success); margin-top:4px; display:flex; align-items:center; gap:4px;"><i data-lucide="trending-up" width="13" height="13"></i> Festive Season Demand</div>
+                    </div>
+                    <div style="font-size:12px; font-weight:600; margin-bottom:8px;">Matched Buyers Nearby:</div>
+                    <div onclick="openSellerChat('buyer_demo', 'FreshMart Chennai','https://ui-avatars.com/api/?name=FM&background=e0f2fe&color=0284c7')" style="display:flex; align-items:center; justify-content:space-between; background:#fff; border:1px solid var(--border); padding:8px 10px; border-radius:8px; margin-bottom:6px; cursor:pointer;">
+                        <div style="display:flex; align-items:center; gap:8px;">
+                            <img src="https://ui-avatars.com/api/?name=FM&background=e0f2fe&color=0284c7" style="width:24px;height:24px;border-radius:50%;">
+                            <div>
+                                <div style="font-size:13px; font-weight:500;">FreshMart Chennai</div>
+                                <div style="font-size:11px; color:var(--text-muted);">12 km away · Wants 200 qtl</div>
+                            </div>
+                        </div>
+                        <button class="btn btn-primary" style="padding:5px 10px; font-size:11px;">Chat</button>
+                    </div>
+                    <div onclick="openSellerChat('buyer_bb', 'BigBasket Hub','https://ui-avatars.com/api/?name=BB&background=dcfce7&color=166534')" style="display:flex; align-items:center; justify-content:space-between; background:#fff; border:1px solid var(--border); padding:8px 10px; border-radius:8px; cursor:pointer;">
+                        <div style="display:flex; align-items:center; gap:8px;">
+                            <img src="https://ui-avatars.com/api/?name=BB&background=dcfce7&color=166534" style="width:24px;height:24px;border-radius:50%;">
+                            <div>
+                                <div style="font-size:13px; font-weight:500;">BigBasket Hub</div>
+                                <div style="font-size:11px; color:var(--text-muted);">28 km away · Wants 450 qtl</div>
+                            </div>
+                        </div>
+                        <button class="btn btn-primary" style="padding:5px 10px; font-size:11px;">Chat</button>
+                    </div>
+                    <button class="btn btn-outline" style="width:100%; margin-top:12px; font-size:13px;">View All Predictions</button>
+                </div>
+                <!-- Chart -->
+                <div class="card">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+                        <div>
+                            <h3 style="margin:0;">Price Forecast</h3>
+                            <p class="text-muted" style="font-size:13px;">Weekly market price vs supply (₹)</p>
+                        </div>
+                        <div style="display:flex; gap:6px;">
+                            <span class="badge badge-success" style="cursor:pointer;">Week</span>
+                            <span class="badge" style="background:#f1f5f9; color:var(--text-muted); cursor:pointer;">Month</span>
+                        </div>
+                    </div>
+                    <div style="position:relative; height:280px;"><canvas id="sellerChart"></canvas></div>
+                </div>
+            </div>
+            <!-- Nearby Markets -->
+            <div class="card" style="margin-bottom:24px;">
+                <h3 style="margin-bottom:16px; display:flex; align-items:center; gap:8px;"><i data-lucide="map-pin" width="18" height="18" style="color:var(--primary);"></i> Nearby Markets & Buyer Locations</h3>
+                <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:12px;">
+                    <div class="nearby-card"><div style="background:#dcfce7; padding:10px; border-radius:50%;"><i data-lucide="store" style="color:var(--primary);"></i></div><div><div style="font-weight:600; font-size:13px;">Chennai Koyambedu</div><div style="font-size:12px; color:var(--text-muted);">14 km · Largest Veg Market</div><div><span class="crop-tag">Rice</span><span class="crop-tag">Tomato</span></div></div></div>
+                    <div class="nearby-card"><div style="background:#fef3c7; padding:10px; border-radius:50%;"><i data-lucide="building-2" style="color:#d97706;"></i></div><div><div style="font-weight:600; font-size:13px;">Ambattur APMC</div><div style="font-size:12px; color:var(--text-muted);">22 km · Govt Mandi</div><div><span class="crop-tag">Wheat</span><span class="crop-tag">Onion</span></div></div></div>
+                    <div class="nearby-card"><div style="background:#e0f2fe; padding:10px; border-radius:50%;"><i data-lucide="truck" style="color:#0284c7;"></i></div><div><div style="font-weight:600; font-size:13px;">Reliance Fresh Hub</div><div style="font-size:12px; color:var(--text-muted);">30 km · Direct Retail</div><div><span class="crop-tag">Potato</span><span class="crop-tag">Onion</span></div></div></div>
+                    <div class="nearby-card"><div style="background:#f3e8ff; padding:10px; border-radius:50%;"><i data-lucide="warehouse" style="color:#7e22ce;"></i></div><div><div style="font-weight:600; font-size:13px;">Pallavaram Cold Storage</div><div style="font-size:12px; color:var(--text-muted);">18 km · Storage Available</div><div><span class="crop-tag">All Crops</span></div></div></div>
+                </div>
+            </div>
+            <!-- Transactions -->
+            <div class="card">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;"><h3>Recent Transactions</h3><a href="#" class="text-primary" style="font-size:14px;">Download Report</a></div>
+                <table class="data-table">
+                    <thead><tr><th>TXN ID</th><th>Date</th><th>Buyer</th><th>Crop</th><th>Amount</th><th>Status</th></tr></thead>
+                    <tbody>
+                        <tr><td class="text-muted">#AD-92110</td><td>31 Mar 2026</td><td>FreshMart Chennai</td><td>Basmati Rice · 200 qtl</td><td style="font-weight:600;">₹8,40,000</td><td><span class="badge badge-warning">PENDING</span></td></tr>
+                        <tr><td class="text-muted">#AD-92094</td><td>30 Mar 2026</td><td>BigBasket Hub</td><td>Tomatoes · 100 qtl</td><td style="font-weight:600;">₹3,50,000</td><td><span class="badge badge-success">COMPLETED</span></td></tr>
+                        <tr><td class="text-muted">#AD-92055</td><td>29 Mar 2026</td><td>D-Mart Tambaram</td><td>Sugarcane · 300 qtl</td><td style="font-weight:600;">₹93,000</td><td><span class="badge badge-success">COMPLETED</span></td></tr>
+                        <tr><td class="text-muted">#AD-91998</td><td>28 Mar 2026</td><td>Nilgiris Store</td><td>Potatoes · 50 qtl</td><td style="font-weight:600;">₹36,000</td><td><span class="badge badge-success">COMPLETED</span></td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ── INVENTORY SECTION ── -->
+        <div id="section-inventory" class="section">
+            <div class="card" style="margin-bottom:24px;">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+                    <h3>My Crop Inventory</h3>
+                    <button class="btn btn-primary" style="font-size:13px;">+ Add New Crop</button>
+                </div>
+                <table class="data-table">
+                    <thead><tr><th>Crop</th><th>Quantity</th><th>Harvest Date</th><th>Shelf Life</th><th>Status</th><th>Listing Price</th><th>Action</th></tr></thead>
+                    <tbody>
+                        <tr>
+                            <td><div style="display:flex; align-items:center; gap:8px;"><span style="background:#dcfce7; padding:6px; border-radius:6px; font-size:16px;">🌾</span> Basmati Rice</div></td>
+                            <td>500 Quintal</td><td>20 Mar 2026</td>
+                            <td><div style="font-size:12px; color:var(--success); font-weight:600;">18 days left</div><div class="shelf-bar"><div class="shelf-fill" style="width:60%; background:#22c55e;"></div></div></td>
+                            <td><span class="badge badge-success">In Stock</span></td>
+                            <td style="font-weight:600;">₹4,200/qtl</td>
+                            <td><button class="btn btn-primary" style="padding:5px 10px; font-size:12px;">Edit</button></td>
+                        </tr>
+                        <tr>
+                            <td><div style="display:flex; align-items:center; gap:8px;"><span style="background:#fef3c7; padding:6px; border-radius:6px; font-size:16px;">🍅</span> Tomatoes</div></td>
+                            <td>80 Quintal</td><td>28 Mar 2026</td>
+                            <td><div style="font-size:12px; color:#f59e0b; font-weight:600;">5 days left</div><div class="shelf-bar"><div class="shelf-fill" style="width:20%; background:#f59e0b;"></div></div></td>
+                            <td><span class="badge badge-warning">Sell Soon!</span></td>
+                            <td style="font-weight:600;">₹35/kg</td>
+                            <td><button class="btn btn-primary" style="padding:5px 10px; font-size:12px;">Edit</button></td>
+                        </tr>
+                        <tr>
+                            <td><div style="display:flex; align-items:center; gap:8px;"><span style="background:#e0f2fe; padding:6px; border-radius:6px; font-size:16px;">🌰</span> Organic Wheat</div></td>
+                            <td>320 Quintal</td><td>15 Mar 2026</td>
+                            <td><div style="font-size:12px; color:var(--success); font-weight:600;">45 days left</div><div class="shelf-bar"><div class="shelf-fill" style="width:85%; background:#22c55e;"></div></div></td>
+                            <td><span class="badge badge-success">In Stock</span></td>
+                            <td style="font-weight:600;">₹2,350/qtl</td>
+                            <td><button class="btn btn-primary" style="padding:5px 10px; font-size:12px;">Edit</button></td>
+                        </tr>
+                        <tr>
+                            <td><div style="display:flex; align-items:center; gap:8px;"><span style="background:#f3e8ff; padding:6px; border-radius:6px; font-size:16px;">🧅</span> Onions</div></td>
+                            <td>150 Quintal</td><td>10 Mar 2026</td>
+                            <td><div style="font-size:12px; color:#ef4444; font-weight:600;">2 days left!</div><div class="shelf-bar"><div class="shelf-fill" style="width:8%; background:#ef4444;"></div></div></td>
+                            <td><span class="badge" style="background:#fee2e2; color:#991b1b;">Critical!</span></td>
+                            <td style="font-weight:600;">₹22/kg</td>
+                            <td><button class="btn btn-primary" style="padding:5px 10px; font-size:12px;">Edit</button></td>
+                        </tr>
+                        <tr>
+                            <td><div style="display:flex; align-items:center; gap:8px;"><span style="background:#ffedd5; padding:6px; border-radius:6px; font-size:16px;">🥔</span> Potatoes</div></td>
+                            <td>200 Quintal</td><td>22 Mar 2026</td>
+                            <td><div style="font-size:12px; color:var(--success); font-weight:600;">30 days left</div><div class="shelf-bar"><div class="shelf-fill" style="width:70%; background:#22c55e;"></div></div></td>
+                            <td><span class="badge badge-success">In Stock</span></td>
+                            <td style="font-weight:600;">₹18/kg</td>
+                            <td><button class="btn btn-primary" style="padding:5px 10px; font-size:12px;">Edit</button></td>
+                        </tr>
+                        <tr>
+                            <td><div style="display:flex; align-items:center; gap:8px;"><span style="background:#dcfce7; padding:6px; border-radius:6px; font-size:16px;">🌿</span> Sugarcane</div></td>
+                            <td>1000 Quintal</td><td>5 Mar 2026</td>
+                            <td><div style="font-size:12px; color:#f59e0b; font-weight:600;">7 days left</div><div class="shelf-bar"><div class="shelf-fill" style="width:25%; background:#f59e0b;"></div></div></td>
+                            <td><span class="badge badge-warning">Sell Soon!</span></td>
+                            <td style="font-weight:600;">₹310/qtl</td>
+                            <td><button class="btn btn-primary" style="padding:5px 10px; font-size:12px;">Edit</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <!-- Shelf Life Analysis -->
+            <div class="card">
+                <h3 style="margin-bottom:4px; display:flex; align-items:center; gap:8px;"><i data-lucide="clock" width="18" height="18" style="color:var(--primary);"></i> Shelf Life Analysis</h3>
+                <p class="text-muted" style="font-size:13px; margin-bottom:16px;">Based on harvest date, storage type & transport distance. Sell before the bar runs out!</p>
+                <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:16px;">
+                    <div class="card" style="padding:16px; border:1px solid #fee2e2; background:#fff5f5;">
+                        <div style="font-weight:600; margin-bottom:4px;">🧅 Onions <span style="font-size:11px; background:#fee2e2; color:#991b1b; padding:2px 6px; border-radius:99px; margin-left:4px;">URGENT</span></div>
+                        <div style="font-size:12px; color:var(--text-muted);">Harvest: 10 Mar · Storage: Open · Transport: 80 km</div>
+                        <div class="shelf-bar" style="margin-top:8px;"><div class="shelf-fill" style="width:8%; background:#ef4444;"></div></div>
+                        <div style="font-size:12px; color:#ef4444; margin-top:4px; font-weight:600;">⚠ 2 days left — Sell immediately!</div>
+                    </div>
+                    <div class="card" style="padding:16px; border:1px solid #fef3c7; background:#fefce8;">
+                        <div style="font-weight:600; margin-bottom:4px;">🍅 Tomatoes <span style="font-size:11px; background:#fef3c7; color:#92400e; padding:2px 6px; border-radius:99px; margin-left:4px;">SOON</span></div>
+                        <div style="font-size:12px; color:var(--text-muted);">Harvest: 28 Mar · Storage: Cold · Transport: 30 km</div>
+                        <div class="shelf-bar" style="margin-top:8px;"><div class="shelf-fill" style="width:20%; background:#f59e0b;"></div></div>
+                        <div style="font-size:12px; color:#f59e0b; margin-top:4px; font-weight:600;">📦 5 days left — List at discount price</div>
+                    </div>
+                    <div class="card" style="padding:16px; border:1px solid #dcfce7; background:#f0fdf4;">
+                        <div style="font-weight:600; margin-bottom:4px;">🌾 Basmati Rice <span style="font-size:11px; background:#dcfce7; color:#166534; padding:2px 6px; border-radius:99px; margin-left:4px;">GOOD</span></div>
+                        <div style="font-size:12px; color:var(--text-muted);">Harvest: 20 Mar · Storage: Gunny Bags · Transport: 50 km</div>
+                        <div class="shelf-bar" style="margin-top:8px;"><div class="shelf-fill" style="width:60%; background:#22c55e;"></div></div>
+                        <div style="font-size:12px; color:var(--success); margin-top:4px; font-weight:600;">✅ 18 days left — Hold for better price</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ── ORDERS SECTION ── -->
+        <div id="section-orders" class="section">
+            <div class="card">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+                    <h3>Incoming Orders</h3>
+                    <div style="display:flex; gap:8px;">
+                        <span class="badge" style="background:#dcfce7; color:#166534; cursor:pointer;">All</span>
+                        <span class="badge" style="background:#f1f5f9; color:var(--text-muted); cursor:pointer;">Pending</span>
+                        <span class="badge" style="background:#f1f5f9; color:var(--text-muted); cursor:pointer;">Completed</span>
+                    </div>
+                </div>
+                <div style="display:flex; flex-direction:column; gap:12px;">
+                    <!-- Order 1: FreshMart - Awaiting Confirmation -->
+                    <div style="border:1px solid var(--border); border-radius:var(--radius-md); padding:16px;">
+                        <div style="display:flex; justify-content:space-between; align-items:start;">
+                            <div style="display:flex; gap:12px; align-items:center;">
+                                <img src="https://ui-avatars.com/api/?name=FM&background=e0f2fe&color=0284c7" style="width:36px;height:36px;border-radius:50%;">
+                                <div>
+                                    <div style="font-weight:600;">FreshMart Chennai</div>
+                                    <div style="font-size:13px; color:var(--text-muted);">Order #AD-92110 · 31 Mar 2026 · Basmati Rice · 200 Quintal</div>
+                                </div>
+                            </div>
+                            <div style="text-align:right;">
+                                <div style="font-weight:700; font-size:18px;">₹8,40,000</div>
+                                <span class="badge badge-warning">Awaiting Confirmation</span>
+                            </div>
+                        </div>
+                        <div style="display:flex; gap:8px; margin-top:12px;">
+                            <button class="btn btn-primary" style="padding:8px 16px; font-size:13px;">Accept Order</button>
+                            <button onclick="openSellerChat('buyer_demo', 'FreshMart Chennai','https://ui-avatars.com/api/?name=FM&background=e0f2fe&color=0284c7')" class="btn btn-outline" style="padding:8px 16px; font-size:13px;">Negotiate</button>
+                            <button class="btn" style="padding:8px 16px; font-size:13px; background:#fee2e2; color:#991b1b;">Decline</button>
+                        </div>
+                    </div>
+                    <!-- Order 2: BigBasket - Completed, mark dispatched -->
+                    <div style="border:1px solid var(--border); border-radius:var(--radius-md); padding:16px;">
+                        <div style="display:flex; justify-content:space-between; align-items:start;">
+                            <div style="display:flex; gap:12px; align-items:center;">
+                                <img src="https://ui-avatars.com/api/?name=BB&background=dcfce7&color=166534" style="width:36px;height:36px;border-radius:50%;">
+                                <div>
+                                    <div style="font-weight:600;">BigBasket Hub</div>
+                                    <div style="font-size:13px; color:var(--text-muted);">Order #AD-92094 · 30 Mar 2026 · Tomatoes · 100 Quintal</div>
+                                </div>
+                            </div>
+                            <div style="text-align:right;">
+                                <div style="font-weight:700; font-size:18px;">₹3,50,000</div>
+                                <span class="badge badge-success">Completed & Paid</span>
+                            </div>
+                        </div>
+                        <div style="display:flex; gap:8px; margin-top:12px;">
+                            <button onclick="openSellerChat('buyer_bb', 'BigBasket Hub','https://ui-avatars.com/api/?name=BB&background=dcfce7&color=166534')" class="btn btn-outline" style="padding:8px 16px; font-size:13px;">Message Buyer</button>
+                        </div>
+                    </div>
+                    <!-- Order 3: D-Mart - Delivered -->
+                    <div style="border:1px solid var(--border); border-radius:var(--radius-md); padding:16px; opacity:0.75;">
+                        <div style="display:flex; justify-content:space-between; align-items:start;">
+                            <div style="display:flex; gap:12px; align-items:center;">
+                                <img src="https://ui-avatars.com/api/?name=DM&background=f3e8ff&color=7e22ce" style="width:36px;height:36px;border-radius:50%;">
+                                <div>
+                                    <div style="font-weight:600;">D-Mart Tambaram</div>
+                                    <div style="font-size:13px; color:var(--text-muted);">Order #AD-92055 · 29 Mar 2026 · Sugarcane · 300 Quintal</div>
+                                </div>
+                            </div>
+                            <div style="text-align:right;">
+                                <div style="font-weight:700; font-size:18px;">₹93,000</div>
+                                <span class="badge badge-success">Delivered</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ── MARKET TRENDS SECTION ── -->
+        <div id="section-trends" class="section">
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:24px; margin-bottom:24px;">
+                <div class="card">
+                    <h3 style="margin-bottom:4px;">Rice Price Trend</h3>
+                    <p class="text-muted" style="font-size:12px; margin-bottom:12px;">Basmati Rice · ₹/Quintal · Last 6 Months</p>
+                    <div style="position:relative; height:220px;"><canvas id="riceChart"></canvas></div>
+                </div>
+                <div class="card">
+                    <h3 style="margin-bottom:4px;">Vegetable Price Index</h3>
+                    <p class="text-muted" style="font-size:12px; margin-bottom:12px;">Tomato & Onion · ₹/kg · Last 6 Months</p>
+                    <div style="position:relative; height:220px;"><canvas id="vegChart"></canvas></div>
+                </div>
+            </div>
+            <div class="card">
+                <h3 style="margin-bottom:16px;">Market Price Snapshot — Today</h3>
+                <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:12px;">
+                    <div style="border:1px solid var(--border); border-radius:var(--radius-md); padding:16px;">
+                        <div style="font-weight:600; font-size:15px; margin-bottom:4px;">🌾 Basmati Rice</div>
+                        <div style="font-size:22px; font-weight:700; color:var(--primary);">₹4,200<span style="font-size:13px; color:var(--text-muted); font-weight:400;">/qtl</span></div>
+                        <div class="trend-chip" style="background:#dcfce7; color:#166534; margin-top:6px;"><i data-lucide="trending-up" width="12" height="12"></i> +4.2%</div>
+                    </div>
+                    <div style="border:1px solid var(--border); border-radius:var(--radius-md); padding:16px;">
+                        <div style="font-weight:600; font-size:15px; margin-bottom:4px;">🍅 Tomatoes</div>
+                        <div style="font-size:22px; font-weight:700; color:#f97316;">₹35<span style="font-size:13px; color:var(--text-muted); font-weight:400;">/kg</span></div>
+                        <div class="trend-chip" style="background:#fef3c7; color:#92400e; margin-top:6px;"><i data-lucide="trending-up" width="12" height="12"></i> +12%</div>
+                    </div>
+                    <div style="border:1px solid var(--border); border-radius:var(--radius-md); padding:16px;">
+                        <div style="font-weight:600; font-size:15px; margin-bottom:4px;">🧅 Onions</div>
+                        <div style="font-size:22px; font-weight:700; color:#ef4444;">₹22<span style="font-size:13px; color:var(--text-muted); font-weight:400;">/kg</span></div>
+                        <div class="trend-chip" style="background:#fee2e2; color:#991b1b; margin-top:6px;"><i data-lucide="trending-down" width="12" height="12"></i> -6.8%</div>
+                    </div>
+                    <div style="border:1px solid var(--border); border-radius:var(--radius-md); padding:16px;">
+                        <div style="font-weight:600; font-size:15px; margin-bottom:4px;">🥔 Potatoes</div>
+                        <div style="font-size:22px; font-weight:700; color:#78350f;">₹18<span style="font-size:13px; color:var(--text-muted); font-weight:400;">/kg</span></div>
+                        <div class="trend-chip" style="background:#dcfce7; color:#166534; margin-top:6px;"><i data-lucide="trending-up" width="12" height="12"></i> +2.1%</div>
+                    </div>
+                    <div style="border:1px solid var(--border); border-radius:var(--radius-md); padding:16px;">
+                        <div style="font-weight:600; font-size:15px; margin-bottom:4px;">🌰 Wheat</div>
+                        <div style="font-size:22px; font-weight:700; color:#65a30d;">₹2,350<span style="font-size:13px; color:var(--text-muted); font-weight:400;">/qtl</span></div>
+                        <div class="trend-chip" style="background:#dcfce7; color:#166534; margin-top:6px;"><i data-lucide="trending-up" width="12" height="12"></i> +1.8%</div>
+                    </div>
+                    <div style="border:1px solid var(--border); border-radius:var(--radius-md); padding:16px;">
+                        <div style="font-weight:600; font-size:15px; margin-bottom:4px;">🌿 Sugarcane</div>
+                        <div style="font-size:22px; font-weight:700; color:#0284c7;">₹310<span style="font-size:13px; color:var(--text-muted); font-weight:400;">/qtl</span></div>
+                        <div class="trend-chip" style="background:#f1f5f9; color:var(--text-muted); margin-top:6px;"><i data-lucide="minus" width="12" height="12"></i> Stable</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ── PAYOUTS SECTION ── -->
+        <div id="section-payouts" class="section">
+            <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:16px; margin-bottom:24px;">
+                <div class="card" style="border-left:4px solid var(--success);">
+                    <div style="font-size:12px; color:var(--text-muted); text-transform:uppercase; margin-bottom:4px;">Total Earned</div>
+                    <div class="stat-value">₹0.00</div>
+                    <div style="font-size:13px; color:var(--text-muted);">Start selling to earn</div>
+                </div>
+                <div class="card" style="border-left:4px solid #f59e0b;">
+                    <div style="font-size:12px; color:var(--text-muted); text-transform:uppercase; margin-bottom:4px;">Pending Payout</div>
+                    <div class="stat-value">₹0.00</div>
+                    <div style="font-size:13px; color:var(--text-muted);">No pending payouts</div>
+                </div>
+                <div class="card" style="border-left:4px solid #3b82f6;">
+                    <div style="font-size:12px; color:var(--text-muted); text-transform:uppercase; margin-bottom:4px;">Settled to Bank</div>
+                    <div class="stat-value">₹0.00</div>
+                    <div style="font-size:13px; color:var(--text-muted);">SBI Savings Account linked</div>
+                </div>
+            </div>
+            <div class="card">
+                <h3 style="margin-bottom:16px;">Payout History</h3>
+                <div class="payout-row">
+                    <div><div style="font-weight:600;">FreshMart Chennai · Basmati Rice · 200 qtl</div><div style="font-size:13px; color:var(--text-muted);">Order #AD-92110 · 31 Mar 2026 · UPI · Ref: PAY-8901</div></div>
+                    <div style="text-align:right;"><div style="font-weight:700; font-size:18px; color:#f59e0b;">₹8,40,000</div><span class="badge badge-warning">Pending — Awaiting Confirmation</span></div>
+                </div>
+                <div class="payout-row">
+                    <div><div style="font-weight:600;">BigBasket Hub · Tomatoes · 100 qtl</div><div style="font-size:13px; color:var(--text-muted);">Order #AD-92094 · 30 Mar 2026 · NEFT · Ref: PAY-8821</div></div>
+                    <div style="text-align:right;"><div style="font-weight:700; font-size:18px; color:var(--success);">+₹3,50,000</div><span class="badge badge-success">Settled</span></div>
+                </div>
+                <div class="payout-row">
+                    <div><div style="font-weight:600;">D-Mart Tambaram · Sugarcane · 300 qtl</div><div style="font-size:13px; color:var(--text-muted);">Order #AD-92055 · 29 Mar 2026 · IMPS · Ref: PAY-8790</div></div>
+                    <div style="text-align:right;"><div style="font-weight:700; font-size:18px; color:var(--success);">+₹93,000</div><span class="badge badge-success">Settled</span></div>
+                </div>
+                <div class="payout-row" style="border:none;">
+                    <div><div style="font-weight:600;">Nilgiris Store · Potatoes · 50 qtl</div><div style="font-size:13px; color:var(--text-muted);">Order #AD-91998 · 28 Mar 2026 · IMPS · Ref: PAY-8755</div></div>
+                    <div style="text-align:right;"><div style="font-weight:700; font-size:18px; color:var(--success);">+₹36,000</div><span class="badge badge-success">Settled</span></div>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+
+<!-- Floating Chat Toggle -->
+<button id="chatToggleBtn" onclick="document.getElementById('floatingChat').style.display='flex'; this.style.display='none'; document.getElementById('sellerChatInput').focus();" style="position:fixed; bottom:24px; right:24px; background:var(--primary); color:white; border:none; border-radius:50%; width:56px; height:56px; display:flex; align-items:center; justify-content:center; cursor:pointer; box-shadow:var(--shadow-lg); z-index:100;">
+    <i data-lucide="message-circle" width="24" height="24"></i>
+    <span id="chatBadge" style="position:absolute; top:-4px; right:-4px; background:#ef4444; color:white; border-radius:50%; width:20px; height:20px; font-size:11px; display:flex; align-items:center; justify-content:center; font-weight:700;">2</span>
+</button>
+
+<!-- Floating Chat Window -->
+<div id="floatingChat" style="position:fixed; bottom:24px; right:24px; width:340px; background:var(--bg-card); border-radius:var(--radius-lg); box-shadow:var(--shadow-lg); border:1px solid var(--border); display:none; flex-direction:column; overflow:hidden; z-index:100;">
+    <div style="background:var(--primary); color:white; padding:14px 16px; display:flex; justify-content:space-between; align-items:center;">
+        <div style="display:flex; align-items:center; gap:10px;">
+            <div style="position:relative;">
+                <img id="chatBuyerAvatar" src="https://ui-avatars.com/api/?name=FM&background=e0f2fe&color=0284c7" style="width:32px;height:32px;border-radius:50%;">
+                <span style="position:absolute; bottom:0; right:0; width:9px; height:9px; background:#4ade80; border-radius:50%; border:2px solid var(--primary);"></span>
+            </div>
+            <div>
+                <div id="chatBuyerName" style="font-weight:600; font-size:14px;">FreshMart Chennai</div>
+                <div style="font-size:11px; opacity:0.85;">Online · Interested in your listing</div>
+            </div>
+        </div>
+        <button onclick="document.getElementById('floatingChat').style.display='none'; document.getElementById('chatToggleBtn').style.display='flex';" style="background:none; border:none; color:white; cursor:pointer; padding:4px;"><i data-lucide="chevron-down" width="20" height="20"></i></button>
+    </div>
+    <div id="sellerChatMessages" style="padding:16px; height:260px; overflow-y:auto; display:flex; flex-direction:column; gap:10px; background:#f8fafc;">
+        <div style="align-self:flex-start; background:#e2e8f0; padding:8px 12px; border-radius:12px 12px 12px 0; font-size:13px; max-width:80%;">Hello! Interested in 200 qtl of Basmati Rice. Can you offer ₹4,100/qtl?</div>
+    </div>
+    <div style="padding:10px 12px; border-top:1px solid var(--border); display:flex; gap:8px; background:white;">
+        <input id="sellerChatInput" type="text" placeholder="Reply to buyer..." style="flex:1; padding:10px 12px; border-radius:20px; border:1px solid var(--border); outline:none; font-size:13px;">
+        <button id="sellerChatSendBtn" class="btn btn-primary" style="padding:10px 14px; border-radius:20px; min-width:44px;"><i data-lucide="send" width="15" height="15"></i></button>
+    </div>
+</div>
+
+<script>
+    lucide.createIcons();
+
+    // Tab switching
+    function showSection(name, el) {
+        event.preventDefault();
+        document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+        document.getElementById('section-' + name).classList.add('active');
+        document.querySelectorAll('.sidebar-item').forEach(a => a.classList.remove('active'));
+        el.classList.add('active');
+        const titles = {dashboard:'Seller Overview', inventory:'My Inventory', orders:'Incoming Orders', trends:'Market Trends', payouts:'Payouts'};
+        document.getElementById('pageTitle').innerText = titles[name];
+
+        // Init trend charts only when visible
+        if (name === 'trends') { initTrendCharts(); }
+    }
+
+// Chat & Local Storage logic
+    let currentSeller = JSON.parse(localStorage.getItem('agridirect_current_seller') || '{"id":"s1","firstName":"Rajan","fullName":"Rajan Kumar","state":"Tamil Nadu","avatar":"https://ui-avatars.com/api/?name=RK&background=22c55e&color=fff"}');
+    document.getElementById('sellerNameTxt').innerText = currentSeller.fullName;
+    document.getElementById('sellerLocationTxt').innerText = `Verified Seller · ${currentSeller.state}`;
+    document.getElementById('sellerAvatarImg').src = currentSeller.avatar;
+
+    let currentChatBuyerId = 'buyer_demo';
+
+    function openSellerChat(buyerId, name, avatar) {
+        currentChatBuyerId = buyerId;
+        document.getElementById('chatBuyerName').innerText = name;
+        document.getElementById('chatBuyerAvatar').src = avatar || `https://ui-avatars.com/api/?name=${name}&background=e0f2fe&color=0284c7`;
+        document.getElementById('floatingChat').style.display = 'flex';
+        document.getElementById('chatToggleBtn').style.display = 'none';
+        document.getElementById('chatBadge').style.display = 'none';
+        
+        // clear notif
+        const notifs = JSON.parse(localStorage.getItem('agridirect_notifs') || '{}');
+        if(notifs[currentSeller.id] && notifs[currentSeller.id][buyerId]) {
+            delete notifs[currentSeller.id][buyerId];
+            localStorage.setItem('agridirect_notifs', JSON.stringify(notifs));
+        }
+
+        document.getElementById('sellerChatInput').focus();
+        loadChatMessages();
+    }
+
+    function getChats() {
+        return JSON.parse(localStorage.getItem('agridirect_chats') || '{}');
+    }
+    function saveChats(chats) {
+        localStorage.setItem('agridirect_chats', JSON.stringify(chats));
+    }
+
+    function loadChatMessages() {
+        if(!currentChatBuyerId) return;
+        const chatId = currentChatBuyerId + '_' + currentSeller.id;
+        const chats = getChats();
+        const messages = chats[chatId] || [];
+        
+        const box = document.getElementById('sellerChatMessages');
+        box.innerHTML = '';
+        
+        if (messages.length === 0) {
+            box.innerHTML = `<div style="text-align:center; font-size:12px; color:var(--text-muted); margin-top:20px;">No messages yet. Say hi!</div>`;
+            return;
+        }
+
+        messages.forEach(m => {
+            const b = document.createElement('div');
+            if(m.sender === currentSeller.id) {
+                b.style.cssText = 'align-self:flex-end; background:var(--primary); color:white; padding:8px 12px; border-radius:12px 12px 0 12px; font-size:13px; max-width:80%;';
+            } else {
+                b.style.cssText = 'align-self:flex-start; background:#e2e8f0; padding:8px 12px; border-radius:12px 12px 12px 0; font-size:13px; max-width:80%;';
+            }
+            b.innerText = m.text;
+            box.appendChild(b);
+        });
+        box.scrollTop = box.scrollHeight;
+    }
+
+    function sellerSendMessage() {
+        if(!currentChatBuyerId) return;
+        const input = document.getElementById('sellerChatInput');
+        const msg = input.value.trim(); if (!msg) return;
+
+        const chatId = currentChatBuyerId + '_' + currentSeller.id;
+        const chats = getChats();
+        if(!chats[chatId]) chats[chatId] = [];
+        
+        chats[chatId].push({ sender: currentSeller.id, text: msg, time: Date.now() });
+        saveChats(chats);
+        
+        input.value = '';
+        loadChatMessages();
+    }
+
+    // Check for notifications
+    setInterval(() => {
+        const notifs = JSON.parse(localStorage.getItem('agridirect_notifs') || '{}');
+        if(notifs[currentSeller.id]) {
+            const keys = Object.keys(notifs[currentSeller.id]);
+            if(keys.length > 0 && document.getElementById('floatingChat').style.display !== 'flex') {
+                const badge = document.getElementById('chatBadge');
+                badge.style.display = 'flex';
+                badge.innerText = keys.length;
+                
+                // If a new buyer pinged us, load them specifically
+                const latestBuyerId = keys[keys.length-1];
+                const buyers = JSON.parse(localStorage.getItem('agridirect_buyers') || '[]');
+                const bDetails = buyers.find(b => b.id === latestBuyerId);
+                
+                // update onclick to open this buyer
+                if (bDetails) {
+                    const btn = document.getElementById('chatToggleBtn');
+                    btn.onclick = () => openSellerChat(bDetails.id, bDetails.fullName, bDetails.avatar);
+                }
+            } else if(keys.length === 0) {
+                document.getElementById('chatBadge').style.display = 'none';
+            }
+        }
+        
+        // also reload open chat
+        if (document.getElementById('floatingChat').style.display === 'flex') {
+            loadChatMessages();
+        }
+    }, 1500);
+
+    document.getElementById('sellerChatSendBtn').onclick = sellerSendMessage;
+    document.getElementById('sellerChatInput').addEventListener('keydown', e => { if (e.key === 'Enter') sellerSendMessage(); });
+
+    // Crop Prediction Data
+    const cropData = {
+        rice:   { market:'₹4,200/quintal', bestTime:'This Thursday (+₹320/quintal)', reason:'<i data-lucide="trending-up" width="13" height="13"></i> Festive Season Demand', label:'Basmati Rice (₹/qtl)', data:[3900,4000,4050,4100,4180,4200,4520], supply:[500,480,450,420,390,360,330] },
+        tomato: { market:'₹35/kg', bestTime:'HOLD — Next Week (+₹8/kg)', reason:'<i data-lucide="sun" width="13" height="13"></i> Rain Expected, Supply Drop', label:'Tomatoes (₹/kg)', data:[28,30,31,33,35,38,43], supply:[80,78,72,65,58,50,42] },
+        wheat:  { market:'₹2,350/quintal', bestTime:'Sell NOW (Peak This Week)', reason:'<i data-lucide="alert-circle" width="13" height="13"></i> Prices Falling After Rabi', label:'Wheat (₹/qtl)', data:[2400,2380,2360,2350,2310,2280,2250], supply:[320,310,295,280,260,240,210] },
+        onion:  { market:'₹22/kg', bestTime:'Sell IMMEDIATELY (Spoilage Risk)', reason:'<i data-lucide="alert-triangle" width="13" height="13"></i> Only 2 Days Shelf Life', label:'Onions (₹/kg)', data:[30,28,26,24,22,20,18], supply:[150,140,130,120,110,100,90] },
+        potato: { market:'₹18/kg', bestTime:'Next Monday (+₹2/kg)', reason:'<i data-lucide="trending-up" width="13" height="13"></i> Demand Rising in Cities', label:'Potatoes (₹/kg)', data:[16,17,17,18,18,19,20], supply:[200,195,190,185,175,165,155] }
+    };
+
+    const ctx = document.getElementById('sellerChart').getContext('2d');
+    let sellerChart = new Chart(ctx, {
+        type: 'bar',
+        data: { labels: ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'], datasets: [
+            { label: cropData.rice.label, data: cropData.rice.data, backgroundColor: '#22c55e', borderRadius: 4, order: 1 },
+            { label: 'Supply (Quintals)', type: 'line', data: cropData.rice.supply, borderColor: '#f59e0b', backgroundColor: 'rgba(245,158,11,0.1)', borderWidth: 2, tension: 0.4, fill: true, yAxisID: 'y1', order: 0 }
+        ]},
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'top' }, tooltip: { mode: 'index', intersect: false } }, scales: { y: { beginAtZero: false, title: { display: true, text: 'Price (₹)' } }, y1: { beginAtZero: true, position: 'right', title: { display: true, text: 'Supply' }, grid: { drawOnChartArea: false } } } }
+    });
+
+    document.getElementById('cropSelector').addEventListener('change', function(e) {
+        const d = cropData[e.target.value];
+        document.getElementById('insightCurrentMarket').innerText = d.market;
+        document.getElementById('insightBestTime').innerText = d.bestTime;
+        document.getElementById('insightReason').innerHTML = d.reason;
+        sellerChart.data.datasets[0].label = d.label;
+        sellerChart.data.datasets[0].data = d.data;
+        sellerChart.data.datasets[1].data = d.supply;
+        sellerChart.update();
+        lucide.createIcons();
+    });
+
+    let trendChartsInit = false;
+    function initTrendCharts() {
+        if (trendChartsInit) return; trendChartsInit = true;
+        new Chart(document.getElementById('riceChart').getContext('2d'), {
+            type: 'line',
+            data: { labels: ['Oct','Nov','Dec','Jan','Feb','Mar'], datasets: [{ label: 'Basmati Rice ₹/qtl', data: [3600,3750,3900,4000,4100,4200], borderColor: '#22c55e', backgroundColor: 'rgba(34,197,94,0.1)', borderWidth: 2, tension: 0.4, fill: true }] },
+            options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'top' } }, scales: { y: { title: { display: true, text: '₹/Quintal' } } } }
+        });
+        new Chart(document.getElementById('vegChart').getContext('2d'), {
+            type: 'line',
+            data: { labels: ['Oct','Nov','Dec','Jan','Feb','Mar'], datasets: [
+                { label: 'Tomatoes ₹/kg', data: [20,22,25,28,30,35], borderColor: '#ef4444', borderWidth: 2, tension: 0.4 },
+                { label: 'Onions ₹/kg', data: [35,32,28,25,22,22], borderColor: '#f59e0b', borderWidth: 2, tension: 0.4 }
+            ]},
+            options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'top' } }, scales: { y: { title: { display: true, text: '₹/kg' } } } }
+        });
+    }
+</script>
+</body>
+</html>
