@@ -1,0 +1,1 @@
+﻿test literal $variable and \escape
